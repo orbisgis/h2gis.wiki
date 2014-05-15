@@ -29,7 +29,7 @@ The `&&` operator is like the PostGIS one. It will do a geometry **envelope** in
 ```mysql
 SELECT * FROM GEOTABLE WHERE THE_GEOM && 'POLYGON ((490 490, 536 490, 536 515, 490 515, 490 490))'
 ```
-The proof of spatial index usage:
+The evidence of spatial index usage:
 ```mysql
 EXPLAIN SELECT * FROM GEOTABLE WHERE THE_GEOM && 'POLYGON ((490 490, 536 490, 536 515, 490 515, 490 490))'
 -- Result
