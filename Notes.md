@@ -7,3 +7,8 @@ PostGIS has a jdbc:postgres_jts: Driver that let the user the choice to switch b
 ```sql
 create table roads(the_geom MultiLineString) as select ST_GeomFromText(the_geom) from CSVREAD('/home/user/roads.csv');
 ```
+
+#skip unit test
+```shell
+mvn clean install -DskipTests -Dcobertura.skip=true
+```
