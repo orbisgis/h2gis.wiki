@@ -20,7 +20,7 @@ create table watersurf as select * from ST_EXPLODE('watersurf_accum');
 create spatial index on watersurf(the_geom);
 -- Create voronoi edges
 drop table if exists water_voronoi;
-create table water_voronoi as select ST_VORONOI(ST_DELAUNAY(ST_UPDATEZ(ST_REMOVEREPEATEDPOINTS(ST_PRECISIONREDUCER(ST_TOMULTIPOINT(ST_ACCUM(THE_GEOM)),@EPSILON)),0)), 1) the_geom from watersurf;
+create table water_voronoi as select ST_UNION(ST_VORONOI(ST_UPDATEZ(ST_REMOVEREPEATEDPOINTS(ST_PRECISIONREDUCER(ST_TOMULTIPOINT(ST_ACCUM(THE_GEOM)),@EPSILON)),0), 1)) the_geom from watersurf;
 -- Explode the MultiLineStrings into multiple rows of LineString
 drop table if exists water_voronoi_edges;
 create table water_voronoi_edges as select * from st_explode('water_voronoi');
@@ -29,7 +29,7 @@ drop table if exists water_skel;
 create table water_skel(THE_GEOM GEOMETRY) as select V.THE_GEOM THE_GEOM FROM water_voronoi_edges V WHERE (SELECT BOOL_OR(ST_CONTAINS(W.THE_GEOM, V.THE_GEOM)) FROM watersurf W WHERE v.the_geom && w.the_geom);
 -- Union and simplify skeleton
 drop table if exists water_skel_simple_accum;
-create table water_skel_simple_accum as select ST_LINEMERGE(ST_UNION(ST_ACCUM(THE_GEOM))) THE_GEOM FROM water_skel;
+create table water_skel_simple_accum as select ST_LINEMERGE(ST_ACCUM(THE_GEOM)) THE_GEOM FROM water_skel;
 drop table if exists water_skel_simple;
 create table water_skel_simple(PK SERIAL PRIMARY KEY, THE_GEOM GEOMETRY) as select null, the_geom from ST_EXPLODE('water_skel_simple_accum');
 drop table if exists water_skel_simple_accum;
