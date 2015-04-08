@@ -2,7 +2,8 @@
 
 This use case cover the extraction of a central line from polygons. This is quite different of a skeleton as the Voronoi will be used and the voronoi edges will be filtered.
 
-```mysql
+```sql
+
 -- Add some input variables
 -- Epsilon is the merge distance of two close points
 set @EPSILON = 2;
@@ -48,4 +49,6 @@ drop table if exists central_skel;
 -- Filter the edges using the centrality coefficient
 create table central_skel as select the_geom from EDGES_WEIGHT_EDGE_CENT B, WATER_SKEL_SIMPLE W WHERE W.PK = B.EDGE_ID AND BETWEENNESS > @RATIO_CENTRALITY;
 drop table if exists central_skel_filtered;
+
 ```
+
