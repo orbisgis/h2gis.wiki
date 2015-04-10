@@ -1,4 +1,4 @@
-#### Team
+### Team
 
 H2GIS is composed of three qualified professionals in GIS and informatic sciences.
  * Erwan Bocher leads the project (CNRS).
