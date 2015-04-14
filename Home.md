@@ -36,3 +36,7 @@ For a significant contribution, send a PR on GitHub and refer it in your message
 ### Documentation
 
 H2GIS's documentation is located at http://www.h2gis.org/docs/dev/home/.
+
+### Follow
+
+You can follow [@H2GIS](https://twitter.com/h2gis) on Twitter.
