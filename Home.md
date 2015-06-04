@@ -1,7 +1,7 @@
 ### Team
 
 H2GIS is composed of three qualified professionals in GIS and informatic sciences.
- * Erwan Bocher leads the project ([CNRS](http://www.cnrs.fr/index.php)).
+ * Erwan Bocher leads the project ([LAB-STICC- CNRS](http://www.lab-sticc.fr/)).
  * Nicolas Fortin is the lead programmer ([CNRS](http://www.cnrs.fr/index.php)). 
  * Gwendall Petit is in charge of the documentation and manages all public relations with the community users ([Ecole Centrale de Nantes](http://www.ec-nantes.fr)).
 
