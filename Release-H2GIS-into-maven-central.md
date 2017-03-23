@@ -22,7 +22,7 @@ After the ticket is created, JIRA will prepare Maven repositories for you. JIRA 
 
 ## Publish release version when tag is not created
 
-Switch to Java6 from this point `mvn -version` should show java6.
+Switch to Java7 from this point `mvn -version` should show java6.
 
 Checkout snapshot master branch
 ```bsh
