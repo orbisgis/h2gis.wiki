@@ -2,7 +2,7 @@ If you are developing your own project/software and wants to integrates H2GIS as
 
 ## In a MAVEN project
 
-In your `pom.xml`, file add the following lines:
+In your `pom.xml` file, add the following lines:
 ```
 <dependency>
     <groupId>org.orbisgis</groupId>
