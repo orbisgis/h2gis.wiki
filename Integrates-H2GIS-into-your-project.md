@@ -1,0 +1,1 @@
+If you are developing your own project/software and wants to integrates H2GIS as a dependency, you may follow this steps.
